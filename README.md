@@ -13,7 +13,9 @@ npm run build          # static site in dist/
 npm run build:single   # one self-contained HTML file in dist-single/
 ```
 
-`vercel.json` and `public/_redirects` send every path to `index.html`, so `/zscaler-interview-hub` works on Vercel and Netlify.
+`wrangler.jsonc` (Cloudflare), `vercel.json` (Vercel) and `netlify.toml` (Netlify) send every path to `index.html`, so `/zscaler-interview-hub` works on each host.
+
+On Cloudflare use build command `npm run build` and deploy command `npx wrangler deploy`. Do not add a `_redirects` file with `/* /index.html 200`: Cloudflare rejects it as a loop.
 
 ## Links
 

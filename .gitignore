@@ -23,3 +23,7 @@ dist-single
 *.njsproj
 *.sln
 *.sw?
+
+# Cloudflare
+.wrangler
+.dev.vars*
