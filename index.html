@@ -7,6 +7,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1020" />
     <meta name="description" content="Independent study tool for Zscaler Zero Trust: 22 animated modules, fault scenarios, a Live Desk checklist and an Interview Hub." />
+    <script>
+      // If a script or stylesheet is not ready yet, right after a deployment, try again instead of showing a blank page.
+      addEventListener('error', function (e) {
+        var t = e.target
+        if (!t || !/^(SCRIPT|LINK)$/.test(t.tagName) || String(t.src || t.href).indexOf('/assets/') < 0) return
+        try {
+          var n = Number(sessionStorage.getItem('zx:retry') || 0)
+          if (n > 4) return
+          sessionStorage.setItem('zx:retry', n + 1)
+          setTimeout(function () { location.reload() }, 1500)
+        } catch (x) {}
+      }, true)
+    </script>
     <!-- pwa -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
