@@ -28,7 +28,7 @@ export function Topbar({ planes, hub, dark, listOpen, solo, act, setDark }: Prop
       </button>
       {!hub && (
         <div className="planestrip">
-          <div><span>ZTE LAYER</span><b>{planes.length === 7 ? 'ALL PLANES' : planes.length > 2 ? `${planes.length} PLANES` : planes.map((p) => PLANES[p - 1]).join(' + ')}</b></div>
+          <div><span>ZTE LAYER</span><b>{!planes.length ? 'OUTSIDE ZTE' : planes.length === 7 ? 'ALL PLANES' : planes.length > 2 ? `${planes.length} PLANES` : planes.map((p) => PLANES[p - 1]).join(' + ')}</b></div>
           <ol>{PLANES.map((p, i) => <li key={p} className={planes.includes(i + 1) ? 'on' : ''} title={p}>{i + 1}</li>)}</ol>
         </div>
       )}

@@ -15,7 +15,7 @@ const mod: ModuleDefinition = {
   ],
   topics: ['ZDTA: Digital Transformation Administrator (EDU-200)', 'ZDTE: Digital Transformation Engineer (EDU-202), not a rename of ZDTA', 'ZDXA: Digital Experience Administrator (EDU-310)', 'Legacy names: ZCCA-IA, ZCCA-PA, ZIA Admin, ZPA Admin', 'Exam blueprint and study path', 'Interview Q&A has its own section'],
   nodes: [
-    n('you', 'laptop', 'You', 'M1 to M21', 0, 2), n('zdta', 'cert', 'ZDTA', 'EDU-200', 1, 1), n('zdte', 'cert', 'ZDTE', 'EDU-202', 2, 2), n('zdxa', 'cert', 'ZDXA', 'EDU-310', 1, 3),
+    n('you', 'laptop', 'You', 'M1 to M22', 0, 2), n('zdta', 'cert', 'ZDTA', 'EDU-200', 1, 1), n('zdte', 'cert', 'ZDTE', 'EDU-202', 2, 2), n('zdxa', 'cert', 'ZDXA', 'EDU-310', 1, 3),
     n('old', 'window', 'Legacy Names', 'ZCCA-IA, ZCCA-PA', 2, 0), n('hub', 'object', 'Interview Hub', 'Q1 to Q10', 4, 2),
   ],
   steps: [

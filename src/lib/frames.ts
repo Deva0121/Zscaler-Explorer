@@ -129,6 +129,9 @@ function frameWith(ev: FlowEvent, src: NodeDef, dst: NodeDef, fixed?: number): S
       const p: Segment = { name: 'ICMP', kind: 'plain', opaque: false, bytes: [8, 0, ...u16(id), ...u16(1), ...u16(1), ...ascii('zdx-cloudpath-probe-example-0001')], fields: [['Type', 'Echo request', 'One probe of the path trace. Each hop that answers adds a timing.']] }
       L3 = ip(1, [p]); break
     }
+    case 'SSH': L3 = ip(6, [tcp(sp, 22, seed), cipher('SSH packet', seed, len, 'SSH encrypts everything after the version exchange and key negotiation.')]); break
+    case 'RDP': L3 = ip(6, [tcp(sp, 3389, seed), tlsRec(len), cipher('RDP', seed, len, opaqueWhy)]); break
+    case 'SMB': L3 = ip(6, [tcp(sp, 445, seed), cipher('SMB3', seed, len, 'Windows management traffic, shown with SMB encryption on.')]); break
     case 'TCP': L3 = ip(6, [tcp(sp, 443, seed, 2)]); break
     case 'RST': L3 = ip(6, [tcp(443, sp, seed, 4)]); break
     case 'HTTP': case 'PAC': {

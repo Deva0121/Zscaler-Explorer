@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Zscaler Zero Trust Explorer",
   "short_name": "ZT Explorer",
-  "description": "Independent study tool: 21 animated Zero Trust modules, fault scenarios, a Live Desk checklist and an Interview Hub.",
+  "description": "Independent study tool: 22 animated Zero Trust modules, fault scenarios, a Live Desk checklist and an Interview Hub.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

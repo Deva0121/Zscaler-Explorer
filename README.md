@@ -1,6 +1,6 @@
 # Zscaler Zero Trust Explorer
 
-Interactive isometric explorer: 21 modules, fault and mode presets, a Live Desk checklist and an Interview Hub.
+Interactive isometric explorer: 22 modules, fault and mode presets, a Live Desk checklist and an Interview Hub.
 React + TypeScript + Vite. No backend. Diagrams are DOM and inline SVG, no canvas.
 
 ## Run
@@ -36,7 +36,7 @@ The site is an installable web app (PWA) for Android, iPhone and desktop.
 
 ## Add a module
 
-Create `src/data/modules/m22.ts` with a default export of type `ModuleDefinition`. It is picked up automatically, with its topology, sequence view, log table, inspector and search entries.
+Create `src/data/modules/m23.ts` with a default export of type `ModuleDefinition`. It is picked up automatically, with its topology, sequence view, log table, inspector and search entries.
 
 - Nodes sit on a lattice: `c` is the column, `h` is the half-row. Neighbours that differ by one in both sit on a true 30 degree axis.
 - `s(...)` is a step, `e(...)` an event, `fault(...)` and `mode(...)` are presets. See `src/data/dsl.ts`.
@@ -46,8 +46,9 @@ Create `src/data/modules/m22.ts` with a default export of type `ModuleDefinition
 
 - Policy order: Zscaler Help, "Understanding Policy Enforcement"
 - Certifications: Zscaler certification brochure and Candidate Handbook 2026
+- Privileged access (M11, M22): Zscaler Help, "Understanding Privileged Remote Access" and the PRA step-by-step guide. CyberArk (Idira) Docs, "Learn about secure infrastructure access", system requirements, settings and SSH CA key pages
 - GRE limits: Zscaler Help, GRE best practices. ZPA Private Service Edge sizing: Zscaler Help, VMware deployment guide
 
 Everything else is general product knowledge and should be checked against the current Zscaler documentation before production use.
 
-Independent study tool, not affiliated with or endorsed by Zscaler, Inc. Users, addresses and log rows are invented.
+Independent study tool, not affiliated with or endorsed by Zscaler, Inc., CyberArk or Palo Alto Networks. Users, addresses and log rows are invented.
