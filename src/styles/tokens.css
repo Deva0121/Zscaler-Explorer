@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020; --panel: #0f162a; --inset: #131c36; --line: #1e2b4d; --edge: #35477a;
+  --stroke: #7aa0f5; --fill: #2554d9; --on: #ffffff; --ink: #e6edf9; --mute: #8da0c4; --grid: #16203b;
+  --ft: #1a2748; --fl: #121c37; --fr: #0e1730;
+  --ctl: #b99aff; --data: #5aa2ff; --app: #3fd29b; --tel: #f08cc8; --bad: #ff8159; --warn: #ffc24a;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-mode='light'] {
+  color-scheme: light;
+  --bg: #fdfdfe; --panel: #f6f8fc; --inset: #eef2fa; --line: #cfd8ea; --edge: #8ea4d3;
+  --stroke: #0b3aa8; --fill: #0b3aa8; --on: #ffffff; --ink: #0f172a; --mute: #4f607d; --grid: #e9eef8;
+  --ft: #ffffff; --fl: #e8eefb; --fr: #d8e2f7;
+  --ctl: #6b3fd4; --data: #0f62d6; --app: #08774d; --tel: #b02a7c; --bad: #c43a10; --warn: #8f5a00;
+}
+* { box-sizing: border-box; min-width: 0; border-radius: 0; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+#root { min-height: 100%; }
+h1, h2, h3, h4, p, dl, dd, ol, ul, pre { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3, h4, dt, th, kbd, .tag, .count { font-family: var(--mono); text-wrap: balance; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+button:disabled { opacity: 0.4; cursor: default; }
+:focus-visible { outline: 2px solid var(--stroke); outline-offset: 2px; }
+::selection { background: var(--fill); color: var(--on); }
+* { scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+
+.f-ctl { --f: var(--ctl); } .f-data { --f: var(--data); } .f-app { --f: var(--app); } .f-tel { --f: var(--tel); } .f-bad { --f: var(--bad); }
+
+/* Isometric diamond grid */
+.canvas {
+  background-image:
+    repeating-linear-gradient(30deg, var(--grid) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-30deg, var(--grid) 0 1px, transparent 1px 34px);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
