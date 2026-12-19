@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Zscaler Zero Trust Explorer",
+  "short_name": "ZT Explorer",
+  "description": "Independent study tool: 21 animated Zero Trust modules, fault scenarios, a Live Desk checklist and an Interview Hub.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/icons/screen-1.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Animated topology with the mini player" },
+    { "src": "/icons/screen-2.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Interview Hub" }
+  ],
+  "shortcuts": [
+    { "name": "Interview Hub", "url": "/zscaler-interview-hub", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Live troubleshooting", "url": "/?m=M20", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

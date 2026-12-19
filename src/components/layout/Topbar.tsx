@@ -1,4 +1,5 @@
 import { PLANES } from '../../types/explorer'
+import { useInstall } from '../../lib/pwa'
 import { Icon } from './Icon'
 
 interface Props {
@@ -7,11 +8,12 @@ interface Props {
   dark: boolean
   listOpen: boolean
   solo: boolean
-  act: (a: 'search' | 'list' | 'solo' | 'full' | 'keys' | 'desk' | 'hub' | 'home') => void
+  act: (a: 'search' | 'list' | 'solo' | 'full' | 'keys' | 'desk' | 'hub' | 'home' | 'install') => void
   setDark: (d: boolean) => void
 }
 
 export function Topbar({ planes, hub, dark, listOpen, solo, act, setDark }: Props) {
+  const { kind, install } = useInstall()
   const tool = (a: 'list' | 'solo' | 'full' | 'keys', icon: 'list' | 'diagram' | 'full' | 'keys', label: string, on?: boolean) => (
     <button className="btn ico" aria-label={label} title={label} aria-pressed={on} onClick={() => act(a)}><Icon name={icon} /></button>
   )
@@ -33,6 +35,7 @@ export function Topbar({ planes, hub, dark, listOpen, solo, act, setDark }: Prop
       <div className="tools">
         <button className="btn searchbtn" onClick={() => act('search')}><Icon name="search" /><span>Search syllabus, logs &amp; Q&amp;A</span><kbd>Ctrl K</kbd></button>
         {!hub && <div className="group">{tool('list', 'list', 'Module list', listOpen)}{tool('solo', 'diagram', 'Diagram only', solo)}{tool('full', 'full', 'Fullscreen')}{tool('keys', 'keys', 'Keyboard shortcuts')}</div>}
+        {kind && <button className="btn inst" onClick={() => (kind === 'ios' ? act('install') : void install())}><Icon name="get" />INSTALL</button>}
         <button className="btn" onClick={() => act('desk')}>LIVE DESK</button>
         <button className="btn" aria-pressed={hub} onClick={() => act('hub')}>INTERVIEW HUB</button>
         <div className="group seg2" role="group" aria-label="Theme">

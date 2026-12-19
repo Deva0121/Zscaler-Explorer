@@ -3,6 +3,7 @@ import { byId, flatten } from './data'
 import { load, readRoute, save, writeRoute } from './lib/router'
 import { usePlayer } from './lib/usePlayer'
 import { BottomDock, SPEEDS } from './components/layout/BottomDock'
+import { MobileBar } from './components/layout/MobileBar'
 import { RightInspector } from './components/layout/RightInspector'
 import { Sidebar } from './components/layout/Sidebar'
 import { Stage, type View } from './components/layout/Stage'
@@ -11,10 +12,11 @@ import { LiveDeskDrawer } from './components/desk/LiveDeskDrawer'
 import { FlowInspectorModal } from './components/inspector/FlowInspectorModal'
 import { InterviewHub } from './components/interview/InterviewHub'
 import { Dialog } from './components/modals/Dialog'
+import { InstallModal } from './components/modals/InstallModal'
 import { SearchModal, type Target } from './components/modals/SearchModal'
 import { ShortcutsModal } from './components/modals/ShortcutsModal'
 
-type Overlay = 'search' | 'keys' | 'desk' | 'list' | 'flow' | null
+type Overlay = 'search' | 'keys' | 'desk' | 'list' | 'flow' | 'install' | null
 
 const useMedia = (q: string) => {
   const [m, setM] = useState(() => matchMedia(q).matches)
@@ -60,7 +62,10 @@ export default function App() {
   const active = idx >= 0 && idx < events.length ? events[idx].step : -1
 
   const setDark = useCallback((d: boolean) => { setDarkState(d); save('dark', d) }, [])
-  useEffect(() => { document.documentElement.dataset.mode = dark ? 'dark' : 'light' }, [dark])
+  useEffect(() => { 
+    document.documentElement.dataset.mode = dark ? 'dark' : 'light'
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0b1020' : '#fdfdfe')
+  }, [dark])
 
   const open = useCallback((m: string, sc: string | null = null, step = 0, play = false) => {
     const md = byId(m)
@@ -155,6 +160,9 @@ export default function App() {
         </main>
       )}
       {overlay === 'list' && <Dialog className="drawer left" label="Modules" close={() => setOverlay(null)}><button className="btn closer" onClick={() => setOverlay(null)}>CLOSE</button>{side}</Dialog>}
+      {narrow && <MobileBar hub={hub} overlay={overlay} player={player} events={events} steps={steps}
+        act={(t) => { if (t === 'home') { setHub(false); setOverlay(null) } else if (t === 'hub') openHub(); else { if (t === 'list') setHub(false); setOverlay(t) } }} />}
+      {overlay === 'install' && <InstallModal close={() => setOverlay(null)} />}
       {overlay === 'search' && <SearchModal close={() => setOverlay(null)} open={target} />}
       {overlay === 'keys' && <ShortcutsModal close={() => setOverlay(null)} />}
       {overlay === 'desk' && <LiveDeskDrawer close={() => setOverlay(null)} openModule={(m) => open(m)} />}

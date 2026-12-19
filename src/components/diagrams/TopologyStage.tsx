@@ -10,6 +10,7 @@ export function TopologyStage({ nodes, events, player, narrow }: { nodes: NodeDe
   const cur = idx >= 0 ? events[idx] : null
   const token = useRef<SVGGElement>(null)
   const cross = useRef<SVGGElement>(null)
+  const root = useRef<SVGSVGElement>(null)
   const trail = useRef<SVGLineElement>(null)
 
   const pos = useMemo(() => {
@@ -77,6 +78,17 @@ export function TopologyStage({ nodes, events, player, narrow }: { nodes: NodeDe
 
   const call = cur ? (cur.call ?? cur.ch) : ''
   const callW = call.length * 7.9 + 20
+  // On a phone the drawing is taller than the screen: follow the active hop while the diagram is in view.
+  const focusY = cur ? (pos.get(cur.from)![1] + pos.get(cur.to)![1]) / 2 : 0
+  useEffect(() => {
+    if (!narrow || idx < 0 || !root.current) return
+    const box = root.current.getBoundingClientRect()
+    if (box.bottom < 120 || box.top > innerHeight - 160) return
+    const y = box.top + ((focusY - view.y0) / view.h) * box.height
+    const middle = (innerHeight - 130) / 2
+    if (Math.abs(y - middle) > innerHeight * 0.14) scrollBy({ top: y - middle, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [idx, focusY, narrow, view])
+
   const callPos = (): [number, number] => {
     if (self) { const [x, y] = pos.get(cur!.from)!; return [x, y - 66] }
     const [x1, y1, x2, y2] = seg!
@@ -91,7 +103,7 @@ export function TopologyStage({ nodes, events, player, narrow }: { nodes: NodeDe
   const label = cur ? `Event ${cur.n}: ${cur.info}` : 'Network diagram. Press play to start.'
 
   return (
-    <svg className="topo" viewBox={`${view.x0} ${view.y0} ${view.w} ${view.h}`} role="img" aria-label={label}
+    <svg ref={root} className="topo" viewBox={`${view.x0} ${view.y0} ${view.w} ${view.h}`} role="img" aria-label={label}
       style={narrow ? { aspectRatio: `${view.w} / ${view.h}` } : undefined}>
       <g>
         {edges.map(([k, ed]) => {

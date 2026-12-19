@@ -24,6 +24,16 @@ On Cloudflare use build command `npm run build` and deploy command `npx wrangler
 | Interview Hub | `/zscaler-interview-hub` | `#zscaler-interview-hub` |
 | Module, scenario, step | `/?m=M15&scenario=A&step=2` | `#m15-a-2` |
 
+## Mobile app
+
+The site is an installable web app (PWA) for Android, iPhone and desktop.
+
+- **Android (Chrome):** open the site and tap INSTALL in the header, or use the browser menu.
+- **iPhone and iPad (Safari):** Share, then Add to Home Screen.
+- After the first visit it works offline. A new deployment is picked up the next time the app opens with a connection.
+- Files: `public/manifest.webmanifest`, `public/sw.js`, `public/icons/`, `src/lib/pwa.ts`, `src/components/layout/MobileBar.tsx`.
+- The service worker runs only in production builds, so test it with `npm run build` and `npm run preview`.
+
 ## Add a module
 
 Create `src/data/modules/m22.ts` with a default export of type `ModuleDefinition`. It is picked up automatically, with its topology, sequence view, log table, inspector and search entries.
